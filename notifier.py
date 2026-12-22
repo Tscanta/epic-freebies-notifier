@@ -22,6 +22,7 @@ def send_discord_alert(game: dict) -> bool:
             "description": f"Goes free on **{game['starts_at'][:10]}** (ends {game['ends_at'][:10]}).",
             "color": 0xF5A623,  # Amber
         }
+        content = "@everyone New upcoming free game announced!"
     else:
         embed = {
             "title": f"🎮 Free Now: {game['title']}",
@@ -29,11 +30,19 @@ def send_discord_alert(game: dict) -> bool:
             "description": f"Claim it before **{game['ends_at'][:10]}**!",
             "color": 0x0078F2,  # Epic blue
         }
+        content = "@everyone New free game is live!"
 
     if game.get("image_url"):
         embed["image"] = {"url": game["image_url"]}
 
-    return _post({"username": "Epic Freebies", "embeds": [embed]})
+    payload = {
+        "username": "Epic Freebies",
+        "content": content,
+        "allowed_mentions": {"parse": ["everyone"]},
+        "embeds": [embed],
+    }
+
+    return _post(payload)
 
 def send_error_alert(message: str) -> bool:
     embed = {
