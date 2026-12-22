@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+claims.db
+run.log
+chrome_profile/
+debug_*.png
